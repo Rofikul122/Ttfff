@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Panel - TG Earning</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fc; margin: 0; padding: 0; }
+    header { background: linear-gradient(90deg, #6a11cb, #2575fc); color: white; padding: 15px; text-align: center; }
+    nav { display: flex; justify-content: space-around; background: #fff; padding: 10px; border-bottom: 1px solid #ddd; }
+    nav button { background: #2575fc; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+    .page { display: none; padding: 20px; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2 id="username">Welcome, User</h2>
+    <p>Balance: <span id="balance">0</span> coins</p>
+  </header>
+
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('ads')">Ads Task</button>
+    <button onclick="showPage('tg')">TG Tasks</button>
+    <button onclick="showPage('refer')">Refer</button>
+    <button onclick="showPage('withdraw')">Withdraw</button>
+    <button onclick="showPage('profile')">Profile</button>
+  </nav>
+
+  <main>
+    <section id="home" class="page active">
+      <h3>Daily Check-in Bonus</h3>
+      <button onclick="dailyCheckIn()">Claim Today</button>
+    </section>
+
+    <section id="ads" class="page">
+      <h3>Ads Tasks</h3>
+      <button onclick="startTask()">Start Task</button>
+    </section>
+
+    <section id="tg" class="page">
+      <h3>Telegram Tasks</h3>
+      <div id="tgTasks"></div>
+    </section>
+
+    <section id="refer" class="page">
+      <h3>Refer & Earn</h3>
+      <p>Get 10% of your friends earnings</p>
+      <input type="text" id="refLink" readonly value="https://yourapp.com/ref?user=123">
+      <button onclick="copyLink()">Copy</button>
+    </section>
+
+    <section id="withdraw" class="page">
+      <h3>Withdraw Funds</h3>
+      <input type="number" id="withdrawAmount" placeholder="Enter amount"><br><br>
+      <input type="text" id="withdrawAddress" placeholder="Wallet / UPI / Email"><br><br>
+      <button onclick="withdraw()">Withdraw Now</button>
+    </section>
+
+    <section id="profile" class="page">
+      <h3>Profile</h3>
+      <p>Joined: <span id="joinDate">2025-01-01</span></p>
+      <p>Total Earned: <span id="totalEarned">0</span></p>
+      <p>Tasks Done: <span id="tasksDone">0</span></p>
+      <p>Referrals: <span id="referrals">0</span></p>
+    </section>
+  </main>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js"></script>
+
+  <script>
+    // 🔹 Firebase Config (এখানে নিজের config বসাও)
+    const firebaseConfig = {
+  apiKey: "AIzaSyAWg8AzbCG8xH0ksV5He4ijDxLHVuiRXJo",
+  authDomain: "tm-mini-app.firebaseapp.com",
+  projectId: "tm-mini-app",
+  storageBucket: "tm-mini-app.firebasestorage.app",
+  messagingSenderId: "865433378323",
+  appId: "1:865433378323:web:111822150253bd3342a9e6",
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // 🔹 User Panel Functions
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    function dailyCheckIn() {
+      alert("Daily check-in reward added!");
+    }
+
+    function startTask() {
+      alert("Ad Task Started!");
+    }
+
+    function copyLink() {
+      let ref = document.getElementById("refLink");
+      ref.select();
+      document.execCommand("copy");
+      alert("Referral link copied!");
+    }
+
+    function withdraw() {
+      let amount = document.getElementById("withdrawAmount").value;
+      alert("Withdraw request submitted: " + amount);
+    }
+  </script>
+</body>
+</html>
